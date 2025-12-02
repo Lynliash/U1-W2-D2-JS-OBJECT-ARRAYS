@@ -18,9 +18,9 @@ console.log(numMaggiore);
   Scrivi un algoritmo che mostri "not equal" in console se un numero intero fornito è diverso da 5.
 */
 
-let n1 = 45;
+let numero1 = 45;
 
-if (n1 !== 5) {
+if (numero1 !== 5) {
   console.log("not equal");
 } else {
   console.log("equal");
@@ -88,30 +88,67 @@ if (totalShoppingCart > 50) {
   Alla fine mostra il risultato in console.
 */
 
-let number1 = 10
-let number2 = 20
-let number3 = 30
+let n1 = 11;
+let n2 = 3;
+let n3 = 20;
 
-let 
+let first = null;
+let second = null;
+let third = null;
 
-if (number1 > number2 && number1 > number3 && number2 > number3) {
-
+if (n1 > n2 && n1 > n3 && n2 > n3) {
+  first = n1;
+  second = n2;
+  third = n3;
+} else if (n1 > n2 && n1 > n3 && n3 > n2) {
+  first = n1;
+  second = n3;
+  third = n2;
+} else if (n2 > n1 && n2 > n3 && n1 > n3) {
+  first = n2;
+  second = n1;
+  third = n3;
+} else if (n2 > n1 && n2 > n3 && n3 > n1) {
+  first = n2;
+  second = n3;
+  third = n1;
+} else if (n3 > n1 && n3 > n2 && n1 > n2) {
+  first = n3;
+  second = n1;
+  third = n2;
+} else {
+  first = n3;
+  second = n2;
+  third = n1;
 }
 
+console.log(first, second, third);
 
 /* ESERCIZIO 8
   Crea un algoritmo per verificare che un valore fornito sia un numero oppure no (suggerimento: cerca su un motore di ricerca "typeof").
 */
 
+let valore = "ciao";
 
-
-
+if (typeof valore === "number") {
+  console.log("giusto");
+} else {
+  console.log("serve un numero");
+}
 
 /* ESERCIZIO 9
   Crea un algoritmo per controllare se un numero fornito sia pari o dispari (suggerimento: cerca l'operatore modulo su un motore di ricerca)
 */
 
-/* SCRIVI QUI LA TUA RISPOSTA */
+let valo = 20;
+
+let result = valo % 2;
+
+if (result > 0) {
+  console.log("dispari");
+} else {
+  console.log("pari");
+}
 
 /* ESERCIZIO 10
   Modifica la logica del seguente algoritmo in modo che mostri in console il messaggio corretto in ogni circostanza.
@@ -125,7 +162,14 @@ if (number1 > number2 && number1 > number3 && number2 > number3) {
     }
 */
 
-/* SCRIVI QUI LA TUA RISPOSTA */
+let val = 7;
+if (val < 10) {
+  console.log("Meno di 10");
+} else if (val < 5) {
+  console.log("Meno di 5");
+} else {
+  console.log("Uguale a 10 o maggiore");
+}
 
 /* ESERCIZIO 11
   Fornito il seguente oggetto, scrivi del codice per aggiungere una proprietà "city", il cui valore sarà "Toronto".
@@ -137,28 +181,65 @@ const me = {
   skills: ["javascript", "html", "css"],
 };
 
-/* SCRIVI QUI LA TUA RISPOSTA */
+me.city = "Toronto";
+delete me.lastName;
+
+delete me.skills.pop();
+console.table(me);
 
 /* ESERCIZIO 12
   Lavorando sempre sull'oggetto precedentemente fornito, scrivi del codice per rimuovere la proprietà "lastName".
 */
 
-/* SCRIVI QUI LA TUA RISPOSTA */
-
 /* ESERCIZIO 13
   Lavorando sempre sull'oggetto precedentemente fornito, scrivi del codice per rimuovere l'ultimo elemento della proprietà "skills".
 */
-
-/* SCRIVI QUI LA TUA RISPOSTA */
 
 /* ESERCIZIO 14
   Scrivi del codice per creare un array inizialmente vuoto. Riempilo successivamente con i numeri da 1 a 10.
 */
 
-/* SCRIVI QUI LA TUA RISPOSTA */
+let sium = [];
+
+sium.push(1, 2, 3, 4, 5, 6, 7, 8, 9, 10);
+console.log(sium);
 
 /* ESERCIZIO 15
   Scrivi del codice per sostituire l'ultimo elemento dell'array, ovvero il valore 10, con il valore 100.
 */
+sium.pop();
+sium.push(100);
+console.log(sium);
 
-/* SCRIVI QUI LA TUA RISPOSTA */
+const students = ["Samuel", "Antonino", "Said", "Giorgia", "Francesco"];
+const numbers = [50, 100, 0.2, 10, 45];
+const booleans = [true, false, true, true, false];
+
+const movies = [
+  { title: "Superman", year: 2010 },
+  { title: "Batman", year: 2009 },
+  { title: "Wonder Woman", year: 2019 },
+];
+
+const coord = [
+  [30.4, 10.8],
+  [14.4, 50.8],
+  [10.5, 45.2],
+];
+
+const studentsClone = students.slice(); // ho clonato tutte le primitive dell'array students in studentsClone
+studentsClone.push("Riccardo");
+console.log("students", students);
+console.log("studentsClone", studentsClone);
+
+const fromSecondToFourth = students.slice(1, 4);
+console.log(fromSecondToFourth);
+
+const formaggi = ["GranaPadano", "Parmigiano", "Pecorino", "Gran Sardo", "Raclette", "Brie", "Ricotta"];
+
+const formaggiBelli = formaggi.slice();
+console.log("formaggi", formaggi);
+console.log("formaggi", formaggiBelli);
+
+formaggiBelli.splice(0);
+console.log("formaggiBelli", formaggiBelli);
